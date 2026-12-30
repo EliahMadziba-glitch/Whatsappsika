@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Effy — WhatsApp Status &amp; Facebook Stories, posted for you</title>
+  <meta name="description" content="Effy gives small businesses one central place for product photos, names, prices and details — then posts them in batches to WhatsApp Status, groups and Facebook Page Stories, now or on a daily rotation.">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark">E</span>
+        <span class="brand-name">Effy</span>
+      </div>
+      <nav id="nav" class="nav">
+        <a href="#/dashboard" data-route="dashboard">
+          <svg viewBox="0 0 24 24"><path d="M3 12l9-8 9 8v8a2 2 0 0 1-2 2h-4v-6h-6v6H5a2 2 0 0 1-2-2z"/></svg>
+          Dashboard
+        </a>
+        <a href="#/products" data-route="products">
+          <svg viewBox="0 0 24 24"><path d="M20 7h-4V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2zM10 5h4v2h-4z"/></svg>
+          Products
+        </a>
+        <a href="#/collections" data-route="collections">
+          <svg viewBox="0 0 24 24"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h10v2H4z"/></svg>
+          Collections
+        </a>
+        <a href="#/post" data-route="post">
+          <svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg>
+          New post
+        </a>
+        <a href="#/schedule" data-route="schedule">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 10.6l4.2 2.5-.8 1.3L11 13.5V7h2z"/></svg>
+          Schedule
+        </a>
+        <a href="#/settings" data-route="settings">
+          <svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm9 4a7 7 0 0 1-.1 1.2l2 1.6-2 3.4-2.4-1a7 7 0 0 1-2 1.2L16 21h-4l-.4-2.6a7 7 0 0 1-2-1.2l-2.4 1-2-3.4 2-1.6A7 7 0 0 1 7 12a7 7 0 0 1 .1-1.2l-2-1.6 2-3.4 2.4 1a7 7 0 0 1 2-1.2L12 3h4l.4 2.6a7 7 0 0 1 2 1.2l2.4-1 2 3.4-2 1.6A7 7 0 0 1 21 12z"/></svg>
+          Settings
+        </a>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="conn" id="connBadge">
+          <span class="dot"></span>
+          <span id="connText">Demo mode</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-titles">
+          <h1 id="pageTitle">Dashboard</h1>
+          <p id="pageSub"></p>
+        </div>
+        <div class="topbar-actions" id="topbarActions"></div>
+        <select id="mobileNav" class="mobile-nav" aria-label="Navigate">
+          <option value="#/dashboard">Dashboard</option>
+          <option value="#/products">Products</option>
+          <option value="#/collections">Collections</option>
+          <option value="#/post">New post</option>
+          <option value="#/schedule">Schedule</option>
+          <option value="#/settings">Settings</option>
+        </select>
+      </header>
+      <div id="view" class="view"></div>
+    </main>
+  </div>
+
+  <div id="modalRoot"></div>
+  <div id="toastRoot" class="toast-root"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
