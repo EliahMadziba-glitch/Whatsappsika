@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "echo 'Effy: SPA is served from public/, API from api/index.js'",
+  "outputDirectory": "public",
+  "cleanUrls": false,
+  "functions": {
+    "api/index.js": { "maxDuration": 60 }
+  },
+  "rewrites": [{ "source": "/(.*)", "destination": "/api" }],
+  "crons": [{ "path": "/api/tick", "schedule": "0 13 * * *" }]
+}

@@ -44,8 +44,22 @@ export function getConnections() {
   return { mode: demo ? 'demo' : 'live', demo, whatsapp, facebook };
 }
 
-function captionFor(product) {
-  const biz = getSetting('business_name', 'My Business');
+/**
+ * Live providers need an absolute image URL; products store a relative
+ * /uploads/... path. VERCEL_URL (or PUBLIC_URL) supplies the origin in deploy.
+ */
+export function absoluteUrl(maybeRelative) {
+  const value = String(maybeRelative || '');
+  if (!value) return '';
+  if (/^https?:\/\//i.test(value)) return value;
+  const base = process.env.PUBLIC_URL
+    || (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : '');
+  if (!base) return value; // local dev: relative is fine
+  return `${base.replace(/\/$/, '')}${value.startsWith('/') ? '' : '/'}${value}`;
+}
+
+async function captionFor(product) {
+  const biz = await getSetting('business_name', 'My Business');
   const price = product.price ? ` — ${product.currency || ''} ${product.price}` : '';
   return `${product.name}${price}\n\n${product.details || ''}\n\n— ${biz}`;
 }
@@ -56,10 +70,12 @@ async function sendWhatsAppCloud({ destination, groupId, product }) {
   const url = `https://graph.facebook.com/v21.0/${phoneId}/messages`;
   const to = destination === 'whatsapp_group' ? groupId : null;
   if (!to) throw new Error('No WhatsApp recipient set. Add a group ID in Settings or use Status demo mode.');
+  const caption = await captionFor(product);
+  const link = absoluteUrl(product.imageUrl);
 
-  const payload = product.imageUrl
-    ? { messaging_product: 'whatsapp', to, type: 'image', image: { link: product.imageUrl, caption: captionFor(product) } }
-    : { messaging_product: 'whatsapp', to, type: 'text', text: { body: captionFor(product) } };
+  const payload = link
+    ? { messaging_product: 'whatsapp', to, type: 'image', image: { link, caption } }
+    : { messaging_product: 'whatsapp', to, type: 'text', text: { body: caption } };
 
   const res = await fetch(url, {
     method: 'POST',
@@ -75,13 +91,17 @@ async function sendFacebookStory({ product }) {
   const token = process.env.FB_PAGE_TOKEN;
   const pageId = process.env.FB_PAGE_ID;
   const url = `https://graph.facebook.com/v21.0/${pageId}/stories`;
+  const link = absoluteUrl(product.imageUrl);
+  if (!link.startsWith('http')) {
+    throw new Error('Facebook Story posting needs a publicly reachable product image. Set PUBLIC_URL (or deploy to Vercel) and re-upload the photo.');
+  }
   const res = await fetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       access_token: token,
-      url: product.imageUrl,
-      caption: captionFor(product),
+      url: link,
+      caption: await captionFor(product),
     }),
   });
   const data = await res.json().catch(() => ({}));
